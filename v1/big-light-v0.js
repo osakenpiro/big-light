@@ -25,7 +25,14 @@
       btn.setAttribute('aria-pressed', state ? 'true' : 'false');
     }
     try {
-      localStorage.setItem(STORAGE_KEY, state ? '1' : '0');
+      ((key,value)=>{
+  const rawSaved=localStorage.getItem(key);
+  if(rawSaved!==null)try{JSON.parse(rawSaved)}catch(_){
+    localStorage.setItem(key+'.damaged.'+Date.now(),rawSaved);
+    alert('読めない記録を退避しました。');
+  }
+  localStorage.setItem(key,value);
+})(STORAGE_KEY, state ? '1' : '0');
     } catch (e) {
       /* プライベートモード等で失敗しても続行 */
     }
